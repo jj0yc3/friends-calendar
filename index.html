@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Friends Calendar ♡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">♡</span><span>Friends Calendar</span></a>
+      <span class="live-pill"><i></i> SHARED SPACE</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">OUR LITTLE CORNER OF TIME</p>
+      <h1>把大家的時間，<br><em>喬在一起。</em></h1>
+      <p class="sub">一起標記有空的日子，讓系統幫你們找到最適合相聚的時間。</p>
+    </section>
+
+    <section class="setup-card panel">
+      <div class="section-heading"><div><span class="step">01</span><h2>加入朋友群組</h2></div><span class="muted small">第一次使用請先設定</span></div>
+      <div class="fields">
+        <label>你的暱稱<input id="nameInput" maxlength="24" placeholder="例如：喵喵"></label>
+        <label>群組通關碼<input id="pinInput" type="password" maxlength="40" placeholder="由群組管理者提供"></label>
+      </div>
+      <button id="joinBtn" class="button primary">進入共享行事曆 <span>→</span></button>
+      <p id="status" class="status" aria-live="polite">請先輸入暱稱與群組通關碼。</p>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <div class="section-heading calendar-heading">
+        <div><span class="step">02</span><h2>共享行事曆</h2></div>
+        <div class="month-nav"><button id="prevMonth" aria-label="上個月">‹</button><strong id="monthLabel"></strong><button id="nextMonth" aria-label="下個月">›</button></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot mine"></i>我有空</span>
+        <span><i class="dot group"></i>多人有空</span>
+        <span><i class="dot event"></i>重要日期</span>
+      </div>
+
+      <div class="calendar-wrap panel">
+        <div class="weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+        <div id="calendar" class="calendar-grid"></div>
+        <div class="calendar-foot"><span>點選日期即可切換「我有空」</span><button id="saveAvailability" class="button primary small-button">儲存我的時間</button></div>
+      </div>
+
+      <div class="two-col">
+        <section class="panel content-panel">
+          <div class="section-heading"><div><span class="step">03</span><h2>最佳聚會日期</h2></div><span class="sparkle">✦</span></div>
+          <p class="muted small">優先推薦全員有空的日期；若沒有，則推薦最多人能參加的日期。</p>
+          <div id="recommendations" class="recommendations"><p class="muted">載入資料後會顯示推薦日期。</p></div>
+        </section>
+
+        <section class="panel content-panel">
+          <div class="section-heading"><div><span class="step">04</span><h2>生日・紀念日</h2></div><span class="sparkle">♡</span></div>
+          <form id="eventForm" class="event-form">
+            <label>事項名稱<input id="eventTitle" required maxlength="60" placeholder="例如：小美生日"></label>
+            <div class="fields compact">
+              <label>日期<input id="eventDate" type="date" required></label>
+              <label>類型<select id="eventType"><option value="birthday">生日</option><option value="anniversary">紀念日</option><option value="meetup">聚會</option><option value="other">其他</option></select></label>
+            </div>
+            <button class="button secondary" type="submit">＋ 新增重要日期</button>
+          </form>
+          <div id="eventList" class="event-list"></div>
+        </section>
+      </div>
+
+      <section class="panel content-panel people-panel">
+        <div class="section-heading"><div><span class="step">05</span><h2>這個月的有空名單</h2></div><button id="refreshBtn" class="text-button">重新整理 ↻</button></div>
+        <div id="peopleSummary" class="people-summary"></div>
+      </section>
+      <footer class="workspace-footer"><span>Made for your little circle ♡</span><button id="leaveBtn" class="text-button">切換群組／暱稱</button></footer>
+    </section>
+    <footer class="site-footer">A tiny place for plans, dates & good memories.</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
